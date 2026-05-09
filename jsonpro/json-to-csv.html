@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON to CSV Converter — Free Online Tool | JSONPro</title>
+<meta name="description" content="Convert JSON to CSV instantly. Free online JSON to CSV converter — paste your JSON array and download a clean CSV file. No signup required, runs in browser.">
+<link rel="canonical" href="https://jsonpro.com/json-to-csv">
+<link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"JSON to CSV Converter",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Free online tool to convert JSON arrays to CSV format"
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html">Formatter</a>
+      <a href="/json-to-csv.html" class="active">JSON → CSV</a>
+      <a href="/base64-encode.html">Base64</a>
+      <a href="/unix-timestamp.html">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>JSON to CSV Converter</h1>
+    <p>Convert a JSON array to a clean CSV file in one click.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Runs in browser</span>
+      <span class="badge">Instant download</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="options-bar">
+      <label style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px">
+        Delimiter:
+        <select id="delimiter" style="font-family:var(--font);font-size:13px;background:var(--bg-secondary);border:0.5px solid var(--border-medium);border-radius:6px;padding:4px 8px;outline:none;color:var(--text-primary)">
+          <option value=",">Comma (,)</option>
+          <option value=";">Semicolon (;)</option>
+          <option value="&#9;">Tab</option>
+        </select>
+      </label>
+      <button class="btn btn-secondary btn-sm" onclick="loadSample()">Load sample</button>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Input JSON</span>
+          <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
+        </div>
+        <textarea id="input" placeholder='Paste a JSON array here...&#10;&#10;[{"name":"Alice","age":25},{"name":"Bob","age":30}]' spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="in-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="tool-divider">
+        <button class="btn btn-primary" onclick="convert()">Convert →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Output CSV</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" id="copy-btn" onclick="copyOut()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadOut()">Download .csv</button>
+          </div>
+        </div>
+        <textarea id="output" readonly placeholder="CSV output will appear here..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="out-status"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-unit">Advertisement</div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>How to convert JSON to CSV</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Paste your JSON array</h4>
+            <p>Your JSON must be an array of objects. Each object becomes a row, each key becomes a column header.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Choose delimiter</h4>
+            <p>Select comma (standard), semicolon (common in Europe), or tab for TSV format.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Download the CSV</h4>
+            <p>Click "Download .csv" to save the file and open it in Excel, Google Sheets, or any spreadsheet tool.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What format does my JSON need to be in?</div>
+        <div class="faq-a">Your JSON must be an array of objects, like <code>[{"name":"Alice","age":25}]</code>. Each object in the array becomes a row in the CSV. Nested objects are flattened to their string representation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I open the CSV in Excel?</div>
+        <div class="faq-a">Yes. Download the CSV file and open it directly in Excel or Google Sheets. If you're in a European locale, try the semicolon delimiter instead of comma.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What happens with nested JSON objects?</div>
+        <div class="faq-a">Nested objects and arrays are converted to their JSON string representation in the CSV cell. For deeply nested data, consider flattening it first using the JSON Formatter tool.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is my data safe?</div>
+        <div class="faq-a">Yes. All conversion happens locally in your browser. No data is ever sent to a server.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/csv-to-json.html" class="related-link">CSV to JSON</a>
+        <a href="/json-formatter.html" class="related-link">JSON Formatter</a>
+        <a href="/json-to-yaml.html" class="related-link">JSON to YAML</a>
+        <a href="/json-to-pdf.html" class="related-link">JSON to PDF</a>
+        <a href="/unix-timestamp.html" class="related-link">Timestamp Converter</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a>
+    <a href="/">All tools</a>
+  </div>
+</footer>
+
+<script>
+function getDelimiter(){ return document.getElementById('delimiter').value; }
+
+function convert(){
+  const raw = document.getElementById('input').value.trim();
+  if(!raw){ setStatus('in','Enter JSON first',''); return; }
+  try {
+    const data = JSON.parse(raw);
+    if(!Array.isArray(data)){ setStatus('in','✕ Must be a JSON array','err'); return; }
+    if(data.length===0){ setStatus('in','✕ Array is empty','err'); return; }
+    const keys = [...new Set(data.flatMap(r => Object.keys(r)))];
+    const delim = getDelimiter();
+    const csvRow = row => keys.map(k => {
+      const v = row[k] === undefined ? '' : row[k];
+      const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
+      return s.includes(delim) || s.includes('"') || s.includes('\n') ? `"${s.replace(/"/g,'""')}"` : s;
+    }).join(delim);
+    const csv = [keys.join(delim), ...data.map(csvRow)].join('\n');
+    document.getElementById('output').value = csv;
+    setStatus('in','✓ Valid JSON','ok');
+    setStatus('out',`${data.length} rows · ${keys.length} columns`,'ok');
+  } catch(e){
+    setStatus('in','✕ '+e.message,'err');
+    document.getElementById('output').value='';
+    setStatus('out','','');
+  }
+}
+
+function setStatus(id,msg,cls){
+  const el = document.getElementById(id+'-status');
+  el.textContent = msg;
+  el.className = 'panel-status'+(cls?' '+cls:'');
+}
+
+function copyOut(){
+  const v = document.getElementById('output').value;
+  if(!v) return;
+  navigator.clipboard.writeText(v).then(()=>{
+    const btn = document.getElementById('copy-btn');
+    btn.textContent='Copied!';btn.classList.add('copy-ok');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copy-ok');},1800);
+  });
+}
+
+function downloadOut(){
+  const v = document.getElementById('output').value;
+  if(!v) return;
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(v);
+  a.download = 'data.csv'; a.click();
+}
+
+function clearAll(){
+  document.getElementById('input').value='';
+  document.getElementById('output').value='';
+  setStatus('in','Ready','');setStatus('out','','');
+}
+
+function loadSample(){
+  document.getElementById('input').value = JSON.stringify([
+    {"name":"Alice","age":28,"city":"San Francisco","role":"Engineer"},
+    {"name":"Bob","age":34,"city":"New York","role":"Designer"},
+    {"name":"Carol","age":25,"city":"Austin","role":"Manager"}
+  ], null, 2);
+  convert();
+}
+
+function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON Formatter & Validator — Free Online Tool | JSONPro</title>
+<meta name="description" content="Format, beautify, and validate JSON instantly. Free online JSON formatter with syntax highlighting, error detection, and minification. No signup required.">
+<link rel="canonical" href="https://jsonpro.com/json-formatter">
+<meta property="og:title" content="JSON Formatter & Validator — JSONPro">
+<meta property="og:description" content="Format and validate JSON instantly. Free, no signup, runs in your browser.">
+<link rel="stylesheet" href="shared.css">
+<style>
+.output-content{
+  font-family:var(--font-mono);font-size:13px;line-height:1.65;
+  padding:16px;min-height:320px;white-space:pre;overflow:auto;
+  color:var(--text-primary);
+}
+.json-key{color:#9e5c9e}
+.json-string{color:#c41a16}
+.json-number{color:#1c00cf}
+.json-bool{color:#0033b3}
+.json-null{color:#808080}
+.indent-control{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}
+.indent-control select{font-family:var(--font);font-size:13px;background:var(--bg-secondary);border:0.5px solid var(--border-medium);border-radius:6px;padding:4px 8px;outline:none;color:var(--text-primary)}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"JSON Formatter & Validator",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"Free online JSON formatter and validator with syntax highlighting"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is a JSON formatter?","acceptedAnswer":{"@type":"Answer","text":"A JSON formatter takes unformatted or minified JSON and adds indentation and line breaks to make it human-readable."}},
+    {"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"Yes. All processing happens inside your browser. Your JSON data is never sent to any server."}},
+    {"@type":"Question","name":"Can I validate JSON with this tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool automatically validates your JSON and highlights any syntax errors as you type."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html" class="active">Formatter</a>
+      <a href="/json-to-csv.html">JSON → CSV</a>
+      <a href="/base64-encode.html">Base64</a>
+      <a href="/unix-timestamp.html">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>JSON Formatter & Validator</h1>
+    <p>Paste your JSON to format, validate, and beautify it instantly.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Runs in browser</span>
+      <span class="badge">No data uploaded</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+
+    <div class="options-bar">
+      <div class="indent-control">
+        <label for="indent">Indent:</label>
+        <select id="indent" onchange="format()">
+          <option value="2">2 spaces</option>
+          <option value="4">4 spaces</option>
+          <option value="tab">Tab</option>
+        </select>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="loadSample()">Load sample</button>
+      <button class="btn btn-secondary btn-sm" onclick="minify()">Minify</button>
+    </div>
+
+    <div class="tool-wrap">
+      <!-- Input -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Input JSON</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" onclick="clearInput()">Clear</button>
+          </div>
+        </div>
+        <textarea id="input" placeholder='Paste JSON here...&#10;&#10;{"name":"John","age":30}' oninput="format()" spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="input-status">Ready</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="tool-divider">
+        <button class="btn btn-primary" onclick="format()">Format →</button>
+      </div>
+
+      <!-- Output -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Formatted JSON</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" id="copy-btn" onclick="copyOutput()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadOutput()">Download</button>
+          </div>
+        </div>
+        <div class="output-content" id="output"></div>
+        <div class="panel-footer">
+          <span class="panel-status" id="output-status"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense -->
+    <div class="ad-unit">Advertisement</div>
+
+  </div>
+
+  <!-- How to use -->
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>How to use the JSON Formatter</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Paste your JSON</h4>
+            <p>Copy your JSON string and paste it into the input panel on the left. It can be minified, messy, or already formatted.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Choose indent size</h4>
+            <p>Select 2 spaces, 4 spaces, or tab indentation depending on your project's style guide.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Copy or download</h4>
+            <p>Click Copy to grab the formatted JSON, or Download to save it as a .json file.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <h2>Frequently asked questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What does a JSON formatter do?</div>
+        <div class="faq-a">A JSON formatter takes raw or minified JSON text and adds proper indentation and line breaks to make it human-readable. It also validates the JSON structure and reports any syntax errors.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is my JSON data private?</div>
+        <div class="faq-a">Yes, completely. All processing happens inside your browser using JavaScript. Your JSON data is never sent to any server. You can even use this tool offline after the page loads.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What's the difference between formatting and validating JSON?</div>
+        <div class="faq-a">Formatting adds whitespace and indentation for readability. Validating checks that the JSON follows the correct syntax rules. This tool does both — it shows an error message if your JSON is invalid, and formats it if it's valid.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I format very large JSON files?</div>
+        <div class="faq-a">Yes. Since processing runs directly in your browser, there are no file size limits imposed by a server. Performance depends on your device's memory and browser.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is JSON minification?</div>
+        <div class="faq-a">Minification removes all unnecessary whitespace from JSON to reduce its size. This is useful for APIs and network payloads where smaller file size matters.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related tools -->
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/json-to-csv.html" class="related-link">JSON to CSV</a>
+        <a href="/csv-to-json.html" class="related-link">CSV to JSON</a>
+        <a href="/json-to-yaml.html" class="related-link">JSON to YAML</a>
+        <a href="/yaml-to-json.html" class="related-link">YAML to JSON</a>
+        <a href="/json-to-pdf.html" class="related-link">JSON to PDF</a>
+        <a href="/base64-encode.html" class="related-link">Base64 Encode</a>
+        <a href="/unix-timestamp.html" class="related-link">Timestamp Converter</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a>
+    <a href="/">All tools</a>
+  </div>
+</footer>
+
+<script>
+const input = document.getElementById('input');
+const outputEl = document.getElementById('output');
+const inputStatus = document.getElementById('input-status');
+const outputStatus = document.getElementById('output-status');
+
+let lastFormatted = '';
+
+function getIndent(){
+  const v = document.getElementById('indent').value;
+  return v === 'tab' ? '\t' : parseInt(v);
+}
+
+function highlight(str){
+  return str.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, match => {
+    if (/^"/.test(match)){
+      if (/:$/.test(match)) return `<span class="json-key">${escHtml(match)}</span>`;
+      return `<span class="json-string">${escHtml(match)}</span>`;
+    }
+    if (/true|false/.test(match)) return `<span class="json-bool">${match}</span>`;
+    if (/null/.test(match)) return `<span class="json-null">${match}</span>`;
+    return `<span class="json-number">${match}</span>`;
+  });
+}
+
+function escHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function format(){
+  const raw = input.value.trim();
+  if(!raw){
+    outputEl.innerHTML='';
+    outputStatus.textContent='';
+    inputStatus.textContent='Ready';
+    inputStatus.className='panel-status';
+    return;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    const formatted = JSON.stringify(parsed, null, getIndent());
+    lastFormatted = formatted;
+    outputEl.innerHTML = highlight(escHtml(formatted)).replace(/\n/g,'<br>').replace(/ /g,'&nbsp;');
+    const keys = countKeys(parsed);
+    outputStatus.textContent = `${formatted.split('\n').length} lines · ${keys} keys`;
+    outputStatus.className = 'panel-status ok';
+    inputStatus.textContent = '✓ Valid JSON';
+    inputStatus.className = 'panel-status ok';
+  } catch(e){
+    outputEl.innerHTML = `<span style="color:var(--red)">${escHtml(e.message)}</span>`;
+    outputStatus.textContent = '';
+    inputStatus.textContent = '✕ Invalid JSON';
+    inputStatus.className = 'panel-status err';
+    lastFormatted = '';
+  }
+}
+
+function countKeys(obj, count=0){
+  if(typeof obj !== 'object' || obj === null) return count;
+  for(const k in obj){count++;count=countKeys(obj[k],count);}
+  return count;
+}
+
+function minify(){
+  const raw = input.value.trim();
+  if(!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    const m = JSON.stringify(parsed);
+    lastFormatted = m;
+    outputEl.innerHTML = highlight(escHtml(m));
+    outputStatus.textContent = `Minified · ${m.length} chars`;
+    outputStatus.className = 'panel-status ok';
+  } catch(e){
+    outputEl.innerHTML = `<span style="color:var(--red)">${escHtml(e.message)}</span>`;
+  }
+}
+
+function copyOutput(){
+  if(!lastFormatted) return;
+  navigator.clipboard.writeText(lastFormatted).then(()=>{
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copy-ok');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copy-ok');},1800);
+  });
+}
+
+function downloadOutput(){
+  if(!lastFormatted) return;
+  const a = document.createElement('a');
+  a.href = 'data:application/json;charset=utf-8,'+encodeURIComponent(lastFormatted);
+  a.download = 'formatted.json';
+  a.click();
+}
+
+function clearInput(){
+  input.value='';
+  outputEl.innerHTML='';
+  outputStatus.textContent='';
+  inputStatus.textContent='Ready';
+  inputStatus.className='panel-status';
+  lastFormatted='';
+}
+
+function loadSample(){
+  input.value = JSON.stringify({
+    "name":"John Doe",
+    "age":30,
+    "isActive":true,
+    "address":{"street":"123 Main St","city":"San Francisco","zip":"94105"},
+    "tags":["developer","javascript","json"],
+    "score":null
+  });
+  format();
+}
+
+function toggleFaq(el){
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>

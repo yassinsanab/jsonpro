@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAML to JSON Converter — Free Online Tool | JSONPro</title>
+<meta name="description" content="Convert YAML to JSON instantly. Free online YAML to JSON converter. Paste your YAML and get formatted JSON output. No signup, runs in browser.">
+<link rel="canonical" href="https://jsonpro.com/yaml-to-json">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html">Formatter</a>
+      <a href="/json-to-csv.html">JSON → CSV</a>
+      <a href="/base64-encode.html">Base64</a>
+      <a href="/unix-timestamp.html">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>YAML to JSON Converter</h1>
+    <p>Convert YAML configuration files to JSON format instantly.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Runs in browser</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="options-bar">
+      <label style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px">
+        Indent:
+        <select id="indent" style="font-family:var(--font);font-size:13px;background:var(--bg-secondary);border:0.5px solid var(--border-medium);border-radius:6px;padding:4px 8px;outline:none;color:var(--text-primary)">
+          <option value="2">2 spaces</option>
+          <option value="4">4 spaces</option>
+        </select>
+      </label>
+      <button class="btn btn-secondary btn-sm" onclick="loadSample()">Load sample</button>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Input YAML</span>
+          <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
+        </div>
+        <textarea id="input" placeholder="Paste YAML here..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="in-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="tool-divider">
+        <button class="btn btn-primary" onclick="convert()">Convert →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Output JSON</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" id="copy-btn" onclick="copyOut()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadOut()">Download .json</button>
+          </div>
+        </div>
+        <textarea id="output" readonly placeholder="JSON output will appear here..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="out-status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ad-unit">Advertisement</div>
+  </div>
+
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/json-to-yaml.html" class="related-link">JSON to YAML</a>
+        <a href="/json-formatter.html" class="related-link">JSON Formatter</a>
+        <a href="/json-to-csv.html" class="related-link">JSON to CSV</a>
+        <a href="/base64-encode.html" class="related-link">Base64 Encode</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a><a href="/">All tools</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+function convert(){
+  const raw = document.getElementById('input').value.trim();
+  if(!raw){ setStatus('in','Enter YAML first',''); return; }
+  try {
+    const parsed = jsyaml.load(raw);
+    const indent = parseInt(document.getElementById('indent').value);
+    const json = JSON.stringify(parsed, null, indent);
+    document.getElementById('output').value = json;
+    setStatus('in','✓ Valid YAML','ok');
+    setStatus('out',`${json.split('\n').length} lines`,'ok');
+  } catch(e){
+    setStatus('in','✕ '+e.message,'err');
+    document.getElementById('output').value='';
+    setStatus('out','','');
+  }
+}
+function setStatus(id,msg,cls){
+  const el=document.getElementById(id+'-status');
+  el.textContent=msg;el.className='panel-status'+(cls?' '+cls:'');
+}
+function copyOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  navigator.clipboard.writeText(v).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='Copied!';b.classList.add('copy-ok');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copy-ok');},1800);
+  });
+}
+function downloadOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(v);
+  a.download='output.json';a.click();
+}
+function clearAll(){
+  document.getElementById('input').value='';
+  document.getElementById('output').value='';
+  setStatus('in','Ready','');setStatus('out','','');
+}
+function loadSample(){
+  document.getElementById('input').value = `name: John Doe\nage: 30\nactive: true\naddress:\n  street: 123 Main St\n  city: San Francisco\n  zip: "94105"\ntags:\n  - developer\n  - javascript\n  - yaml`;
+  convert();
+}
+function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>

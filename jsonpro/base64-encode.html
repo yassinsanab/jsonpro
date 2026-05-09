@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base64 Encode & Decode — Free Online Tool | JSONPro</title>
+<meta name="description" content="Encode and decode Base64 strings instantly. Free online Base64 encoder and decoder. No signup, runs entirely in your browser.">
+<link rel="canonical" href="https://jsonpro.com/base64-encode">
+<link rel="stylesheet" href="shared.css">
+<style>
+.mode-toggle{display:flex;gap:0;background:var(--bg-secondary);border:0.5px solid var(--border-medium);border-radius:var(--radius-sm);padding:3px;margin-bottom:0}
+.mode-btn{padding:6px 18px;border:none;background:transparent;font-family:var(--font);font-size:13px;font-weight:500;color:var(--text-secondary);border-radius:6px;cursor:pointer;transition:all .15s}
+.mode-btn.active{background:var(--bg);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html">Formatter</a>
+      <a href="/json-to-csv.html">JSON → CSV</a>
+      <a href="/base64-encode.html" class="active">Base64</a>
+      <a href="/unix-timestamp.html">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>Base64 Encoder & Decoder</h1>
+    <p>Encode text to Base64 or decode Base64 strings back to plain text.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Runs in browser</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="options-bar">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-encode" onclick="setMode('encode')">Encode → Base64</button>
+        <button class="mode-btn" id="btn-decode" onclick="setMode('decode')">Decode ← Base64</button>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="loadSample()">Load sample</button>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label" id="in-label">Plain text</span>
+          <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
+        </div>
+        <textarea id="input" placeholder="Enter text to encode..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="in-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="tool-divider">
+        <button class="btn btn-primary" id="action-btn" onclick="run()">Encode →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label" id="out-label">Base64</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" id="copy-btn" onclick="copyOut()">Copy</button>
+          </div>
+        </div>
+        <textarea id="output" readonly placeholder="Output will appear here..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="out-status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ad-unit">Advertisement</div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>What is Base64?</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Encoding scheme</h3>
+          <p>Base64 converts binary data to a text string using 64 printable ASCII characters. It's commonly used in APIs, data URIs, and email attachments.</p>
+        </div>
+        <div class="info-card">
+          <h3>Common use cases</h3>
+          <p>Embedding images in CSS/HTML as data URIs, passing binary data in JSON payloads, Basic Auth headers, and JWT token payloads.</p>
+        </div>
+        <div class="info-card">
+          <h3>Not encryption</h3>
+          <p>Base64 is encoding, not encryption. It's easily reversible and provides no security. Never use it to "hide" sensitive data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I encode text to Base64?</div>
+        <div class="faq-a">Select "Encode → Base64", paste your plain text in the left panel, and click Encode. The Base64 output appears on the right.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Why does Base64 end with "=="?</div>
+        <div class="faq-a">Base64 works in groups of 3 bytes. If the input isn't a multiple of 3, padding characters (=) are added to fill the final group. This is normal and expected.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I encode binary files?</div>
+        <div class="faq-a">This tool encodes text. For binary files (images, PDFs), the encoding needs to happen from the raw bytes. Use the URL encoding variant for special characters in text.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/json-formatter.html" class="related-link">JSON Formatter</a>
+        <a href="/unix-timestamp.html" class="related-link">Timestamp Converter</a>
+        <a href="/json-to-csv.html" class="related-link">JSON to CSV</a>
+        <a href="/json-to-yaml.html" class="related-link">JSON to YAML</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a><a href="/">All tools</a>
+  </div>
+</footer>
+
+<script>
+let mode = 'encode';
+
+function setMode(m){
+  mode = m;
+  document.getElementById('btn-encode').classList.toggle('active', m==='encode');
+  document.getElementById('btn-decode').classList.toggle('active', m==='decode');
+  document.getElementById('in-label').textContent = m==='encode' ? 'Plain text' : 'Base64 input';
+  document.getElementById('out-label').textContent = m==='encode' ? 'Base64' : 'Decoded text';
+  document.getElementById('action-btn').textContent = m==='encode' ? 'Encode →' : 'Decode →';
+  document.getElementById('input').placeholder = m==='encode' ? 'Enter text to encode...' : 'Enter Base64 to decode...';
+  clearOutput();
+}
+
+function run(){
+  const raw = document.getElementById('input').value;
+  if(!raw){ setStatus('in','Enter some text',''); return; }
+  try {
+    let result;
+    if(mode==='encode'){
+      result = btoa(unescape(encodeURIComponent(raw)));
+      setStatus('out',`${result.length} chars encoded`,'ok');
+    } else {
+      result = decodeURIComponent(escape(atob(raw.trim())));
+      setStatus('out',`${result.length} chars decoded`,'ok');
+    }
+    document.getElementById('output').value = result;
+    setStatus('in','✓ Done','ok');
+  } catch(e){
+    document.getElementById('output').value='';
+    setStatus('in','✕ Invalid input','err');
+    setStatus('out','','');
+  }
+}
+
+function copyOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  navigator.clipboard.writeText(v).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='Copied!';b.classList.add('copy-ok');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copy-ok');},1800);
+  });
+}
+function clearAll(){
+  document.getElementById('input').value='';
+  clearOutput();setStatus('in','Ready','');
+}
+function clearOutput(){
+  document.getElementById('output').value='';
+  setStatus('out','','');
+}
+function setStatus(id,msg,cls){
+  const el=document.getElementById(id+'-status');
+  el.textContent=msg;el.className='panel-status'+(cls?' '+cls:'');
+}
+function loadSample(){
+  if(mode==='encode') document.getElementById('input').value='Hello, JSONPro! This is a Base64 encoding example.';
+  else document.getElementById('input').value='SGVsbG8sIEpTT05Qcm8hIFRoaXMgaXMgYSBCYXNlNjQgZW5jb2RpbmcgZXhhbXBsZS4=';
+}
+function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>

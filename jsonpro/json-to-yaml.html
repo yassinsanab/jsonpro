@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON to YAML Converter — Free Online Tool | JSONPro</title>
+<meta name="description" content="Convert JSON to YAML instantly. Free online JSON to YAML converter for Kubernetes, Docker Compose, and config files. No signup, runs in browser.">
+<link rel="canonical" href="https://jsonpro.com/json-to-yaml">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html">Formatter</a>
+      <a href="/json-to-csv.html">JSON → CSV</a>
+      <a href="/base64-encode.html">Base64</a>
+      <a href="/unix-timestamp.html">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>JSON to YAML Converter</h1>
+    <p>Convert JSON to YAML for Kubernetes, Docker Compose, and configuration files.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Runs in browser</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="options-bar">
+      <button class="btn btn-secondary btn-sm" onclick="loadSample()">Load sample</button>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Input JSON</span>
+          <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
+        </div>
+        <textarea id="input" placeholder='{"apiVersion":"v1","kind":"Service"}' spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="in-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="tool-divider">
+        <button class="btn btn-primary" onclick="convert()">Convert →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Output YAML</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" id="copy-btn" onclick="copyOut()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadOut()">Download .yaml</button>
+          </div>
+        </div>
+        <textarea id="output" readonly placeholder="YAML output will appear here..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="out-status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ad-unit">Advertisement</div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>When to use YAML over JSON</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Configuration files</h3>
+          <p>YAML is the standard for Kubernetes manifests, Docker Compose, GitHub Actions, and most DevOps tooling. More readable than JSON for configs.</p>
+        </div>
+        <div class="info-card">
+          <h3>Comments</h3>
+          <p>Unlike JSON, YAML supports comments using <code>#</code>. This makes it ideal for config files where you want to document values.</p>
+        </div>
+        <div class="info-card">
+          <h3>Less verbose</h3>
+          <p>YAML uses indentation instead of braces and brackets, resulting in files that are 20–40% shorter than equivalent JSON.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is YAML a superset of JSON?</div>
+        <div class="faq-a">Yes. Any valid JSON is also valid YAML. But YAML adds many features that JSON doesn't have, like comments, multi-line strings, and multiple documents in one file.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Why is indentation important in YAML?</div>
+        <div class="faq-a">YAML uses whitespace indentation to define structure instead of brackets. Inconsistent indentation is the most common source of YAML errors. Always use spaces, never tabs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is my data safe?</div>
+        <div class="faq-a">Yes. All conversion runs locally in your browser using the js-yaml library. No data is sent anywhere.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/yaml-to-json.html" class="related-link">YAML to JSON</a>
+        <a href="/json-formatter.html" class="related-link">JSON Formatter</a>
+        <a href="/json-to-csv.html" class="related-link">JSON to CSV</a>
+        <a href="/unix-timestamp.html" class="related-link">Timestamp Converter</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a><a href="/">All tools</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+function convert(){
+  const raw = document.getElementById('input').value.trim();
+  if(!raw){ setStatus('in','Enter JSON first',''); return; }
+  try {
+    const parsed = JSON.parse(raw);
+    const yaml = jsyaml.dump(parsed, {lineWidth:-1, noRefs:true});
+    document.getElementById('output').value = yaml;
+    setStatus('in','✓ Valid JSON','ok');
+    setStatus('out',`${yaml.split('\n').length} lines`,'ok');
+  } catch(e){
+    setStatus('in','✕ '+e.message,'err');
+    document.getElementById('output').value='';
+    setStatus('out','','');
+  }
+}
+
+function setStatus(id,msg,cls){
+  const el=document.getElementById(id+'-status');
+  el.textContent=msg;el.className='panel-status'+(cls?' '+cls:'');
+}
+function copyOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  navigator.clipboard.writeText(v).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='Copied!';b.classList.add('copy-ok');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copy-ok');},1800);
+  });
+}
+function downloadOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  const a=document.createElement('a');
+  a.href='data:text/yaml;charset=utf-8,'+encodeURIComponent(v);
+  a.download='output.yaml';a.click();
+}
+function clearAll(){
+  document.getElementById('input').value='';
+  document.getElementById('output').value='';
+  setStatus('in','Ready','');setStatus('out','','');
+}
+function loadSample(){
+  document.getElementById('input').value = JSON.stringify({
+    "apiVersion":"apps/v1",
+    "kind":"Deployment",
+    "metadata":{"name":"nginx","labels":{"app":"nginx"}},
+    "spec":{"replicas":3,"selector":{"matchLabels":{"app":"nginx"}},
+    "template":{"metadata":{"labels":{"app":"nginx"}},
+    "spec":{"containers":[{"name":"nginx","image":"nginx:1.25","ports":[{"containerPort":80}]}]}}}
+  }, null, 2);
+  convert();
+}
+function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>

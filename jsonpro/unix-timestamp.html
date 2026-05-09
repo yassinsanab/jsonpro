@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unix Timestamp Converter — Free Online Tool | JSONPro</title>
+<meta name="description" content="Convert Unix timestamps to human-readable dates and vice versa. Live current timestamp, timezone support. Free, no signup.">
+<link rel="canonical" href="https://jsonpro.com/unix-timestamp">
+<link rel="stylesheet" href="shared.css">
+<style>
+.live-block{
+  background:var(--bg-secondary);border:0.5px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px 28px;
+  margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.live-ts{font-family:var(--font-mono);font-size:28px;font-weight:600;color:var(--text-primary);letter-spacing:-.5px}
+.live-label{font-size:12px;color:var(--text-tertiary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.live-date{font-size:14px;color:var(--text-secondary)}
+.convert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.convert-grid{grid-template-columns:1fr}}
+.convert-box{background:var(--bg);border:0.5px solid var(--border-medium);border-radius:var(--radius-lg);padding:20px}
+.convert-box h3{font-size:13px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.field-row{display:flex;gap:8px;margin-bottom:10px}
+.field-row input{
+  flex:1;font-family:var(--font-mono);font-size:14px;color:var(--text-primary);
+  background:var(--bg-secondary);border:0.5px solid var(--border-medium);
+  border-radius:var(--radius-sm);padding:8px 12px;outline:none;
+  transition:border-color .15s;
+}
+.field-row input:focus{border-color:var(--blue)}
+.result-line{font-size:13px;color:var(--text-secondary);min-height:20px;line-height:1.5;margin-top:4px}
+.result-line strong{color:var(--text-primary)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html">Formatter</a>
+      <a href="/json-to-csv.html">JSON → CSV</a>
+      <a href="/base64-encode.html">Base64</a>
+      <a href="/unix-timestamp.html" class="active">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>Unix Timestamp Converter</h1>
+    <p>Convert Unix timestamps to dates and back. Live current timestamp included.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">Live timestamp</span>
+      <span class="badge">Timezone support</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+
+    <!-- Live current timestamp -->
+    <div class="live-block">
+      <div>
+        <div class="live-label">Current Unix timestamp</div>
+        <div class="live-ts" id="live-ts">—</div>
+      </div>
+      <div>
+        <div class="live-label">Local time</div>
+        <div class="live-date" id="live-date">—</div>
+      </div>
+      <div>
+        <div class="live-label">UTC time</div>
+        <div class="live-date" id="live-utc">—</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="copyTs()">Copy timestamp</button>
+    </div>
+
+    <div class="convert-grid">
+      <!-- Timestamp → Date -->
+      <div class="convert-box">
+        <h3>Timestamp → Date</h3>
+        <div class="field-row">
+          <input id="ts-input" type="number" placeholder="e.g. 1700000000" oninput="tsToDate()">
+          <button class="btn btn-primary btn-sm" onclick="tsToDate()">Convert</button>
+        </div>
+        <div class="result-line" id="ts-result"></div>
+        <div class="result-line" id="ts-utc"></div>
+        <div class="result-line" id="ts-iso"></div>
+      </div>
+
+      <!-- Date → Timestamp -->
+      <div class="convert-box">
+        <h3>Date → Timestamp</h3>
+        <div class="field-row">
+          <input id="date-input" type="datetime-local" oninput="dateToTs()">
+          <button class="btn btn-primary btn-sm" onclick="dateToTs()">Convert</button>
+        </div>
+        <div class="result-line" id="date-result"></div>
+        <div class="result-line" id="date-ms"></div>
+      </div>
+    </div>
+
+    <div class="ad-unit" style="margin-top:24px">Advertisement</div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>What is a Unix timestamp?</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Seconds since epoch</h3>
+          <p>A Unix timestamp is the number of seconds elapsed since January 1, 1970 00:00:00 UTC (the Unix epoch). It's the universal standard for representing time in programming.</p>
+        </div>
+        <div class="info-card">
+          <h3>Milliseconds vs seconds</h3>
+          <p>JavaScript uses milliseconds (13-digit timestamps). Unix and most server languages use seconds (10-digit). This tool handles both automatically.</p>
+        </div>
+        <div class="info-card">
+          <h3>Timezone-safe</h3>
+          <p>Unix timestamps are always in UTC. Converting to local time requires knowing the timezone. This tool shows both local and UTC output.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I get the current Unix timestamp?</div>
+        <div class="faq-a">The live timestamp at the top of this page updates every second. In code: <code>Math.floor(Date.now() / 1000)</code> in JavaScript, or <code>time.time()</code> in Python.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Why is my timestamp 13 digits?</div>
+        <div class="faq-a">JavaScript and some APIs use milliseconds instead of seconds. A 13-digit timestamp is in milliseconds. Divide by 1000 to get seconds, or enter it directly — this tool detects both.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the Unix epoch?</div>
+        <div class="faq-a">The Unix epoch is January 1, 1970, 00:00:00 UTC. All Unix timestamps count from this moment. Timestamp 0 = midnight on January 1st, 1970.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/json-formatter.html" class="related-link">JSON Formatter</a>
+        <a href="/base64-encode.html" class="related-link">Base64 Encode</a>
+        <a href="/json-to-csv.html" class="related-link">JSON to CSV</a>
+        <a href="/json-to-yaml.html" class="related-link">JSON to YAML</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a><a href="/">All tools</a>
+  </div>
+</footer>
+
+<script>
+function pad(n){return String(n).padStart(2,'0')}
+
+function updateLive(){
+  const now = new Date();
+  const ts = Math.floor(now.getTime()/1000);
+  document.getElementById('live-ts').textContent = ts;
+  document.getElementById('live-date').textContent = now.toLocaleString();
+  document.getElementById('live-utc').textContent = now.toUTCString();
+}
+setInterval(updateLive, 1000);
+updateLive();
+
+function copyTs(){
+  const v = document.getElementById('live-ts').textContent;
+  navigator.clipboard.writeText(v).then(()=>{
+    const b = document.querySelector('.live-block .btn');
+    b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy timestamp',1800);
+  });
+}
+
+function tsToDate(){
+  let v = document.getElementById('ts-input').value.trim();
+  if(!v){
+    document.getElementById('ts-result').innerHTML='';
+    document.getElementById('ts-utc').innerHTML='';
+    document.getElementById('ts-iso').innerHTML='';
+    return;
+  }
+  let n = parseFloat(v);
+  if(isNaN(n)){
+    document.getElementById('ts-result').innerHTML='<span style="color:var(--red)">Invalid timestamp</span>';
+    return;
+  }
+  if(n > 1e12) n = n/1000; // milliseconds
+  const d = new Date(n*1000);
+  document.getElementById('ts-result').innerHTML=`<strong>Local:</strong> ${d.toLocaleString()}`;
+  document.getElementById('ts-utc').innerHTML=`<strong>UTC:</strong> ${d.toUTCString()}`;
+  document.getElementById('ts-iso').innerHTML=`<strong>ISO 8601:</strong> ${d.toISOString()}`;
+}
+
+function dateToTs(){
+  const v = document.getElementById('date-input').value;
+  if(!v){
+    document.getElementById('date-result').innerHTML='';
+    document.getElementById('date-ms').innerHTML='';
+    return;
+  }
+  const d = new Date(v);
+  if(isNaN(d)){
+    document.getElementById('date-result').innerHTML='<span style="color:var(--red)">Invalid date</span>';
+    return;
+  }
+  const ts = Math.floor(d.getTime()/1000);
+  const ms = d.getTime();
+  document.getElementById('date-result').innerHTML=`<strong>Unix timestamp (s):</strong> ${ts}`;
+  document.getElementById('date-ms').innerHTML=`<strong>Milliseconds:</strong> ${ms}`;
+}
+
+function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>

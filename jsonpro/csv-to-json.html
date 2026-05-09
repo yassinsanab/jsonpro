@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV to JSON Converter — Free Online Tool | JSONPro</title>
+<meta name="description" content="Convert CSV to JSON instantly. Free online CSV to JSON converter — paste your CSV and get structured JSON output. No signup, runs in your browser.">
+<link rel="canonical" href="https://jsonpro.com/csv-to-json">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">JSON<span>Pro</span></a>
+    <div class="nav-links">
+      <a href="/json-formatter.html">Formatter</a>
+      <a href="/json-to-csv.html" class="active">JSON → CSV</a>
+      <a href="/base64-encode.html">Base64</a>
+      <a href="/unix-timestamp.html">Timestamp</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="tool-hero">
+    <h1>CSV to JSON Converter</h1>
+    <p>Parse CSV files and convert to structured JSON in seconds.</p>
+    <div class="tool-badges">
+      <span class="badge">Free</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Runs in browser</span>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="options-bar">
+      <label style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px">
+        Delimiter:
+        <select id="delimiter" style="font-family:var(--font);font-size:13px;background:var(--bg-secondary);border:0.5px solid var(--border-medium);border-radius:6px;padding:4px 8px;outline:none;color:var(--text-primary)">
+          <option value=",">Comma (,)</option>
+          <option value=";">Semicolon (;)</option>
+          <option value="&#9;">Tab</option>
+        </select>
+      </label>
+      <label style="font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px">
+        <input type="checkbox" id="header-row" checked> First row is header
+      </label>
+      <button class="btn btn-secondary btn-sm" onclick="loadSample()">Load sample</button>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Input CSV</span>
+          <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
+        </div>
+        <textarea id="input" placeholder="Paste CSV here...&#10;&#10;name,age,city&#10;Alice,28,San Francisco&#10;Bob,34,New York" spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="in-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="tool-divider">
+        <button class="btn btn-primary" onclick="convert()">Convert →</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-label">Output JSON</span>
+          <div class="panel-actions-top">
+            <button class="btn btn-secondary btn-sm" id="copy-btn" onclick="copyOut()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadOut()">Download .json</button>
+          </div>
+        </div>
+        <textarea id="output" readonly placeholder="JSON output will appear here..." spellcheck="false"></textarea>
+        <div class="panel-footer">
+          <span class="panel-status" id="out-status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ad-unit">Advertisement</div>
+  </div>
+
+  <section class="info-section">
+    <div class="info-inner">
+      <h2>How to convert CSV to JSON</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Paste your CSV</h4><p>Include a header row — the column names become JSON object keys. Each subsequent row becomes one JSON object in the array.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Select delimiter</h4><p>Choose the separator used in your CSV. Comma is standard; semicolons are common in European locales.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Copy or download</h4><p>Copy the JSON output or download it as a .json file to use in your project.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Does my CSV need headers?</div>
+        <div class="faq-a">Headers are strongly recommended. The first row becomes the JSON object keys. If your CSV has no headers, uncheck "First row is header" and the tool will use col_0, col_1, etc.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Are numbers converted automatically?</div>
+        <div class="faq-a">Yes. Values that look like numbers (e.g. "42", "3.14") are automatically converted to JSON numbers. Boolean-like values ("true", "false") are converted to JSON booleans.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is my data private?</div>
+        <div class="faq-a">Completely. No data is ever uploaded anywhere. Everything runs locally in your browser.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="related-inner">
+      <h3>Related tools</h3>
+      <div class="related-grid">
+        <a href="/json-to-csv.html" class="related-link">JSON to CSV</a>
+        <a href="/json-formatter.html" class="related-link">JSON Formatter</a>
+        <a href="/json-to-yaml.html" class="related-link">JSON to YAML</a>
+        <a href="/base64-encode.html" class="related-link">Base64 Encode</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">© 2025 JSONPro — All processing happens locally in your browser.</div>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a><a href="/">All tools</a>
+  </div>
+</footer>
+
+<script>
+function parseCSV(text, delim){
+  const rows = [];
+  const lines = text.split(/\r?\n/).filter(l=>l.trim());
+  for(const line of lines){
+    const row = []; let cur = ''; let inQ = false;
+    for(let i=0;i<line.length;i++){
+      const c = line[i];
+      if(c==='"'){ inQ=!inQ; }
+      else if(c===delim && !inQ){ row.push(cur); cur=''; }
+      else cur+=c;
+    }
+    row.push(cur);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function autoType(v){
+  const t = v.trim();
+  if(t==='true') return true;
+  if(t==='false') return false;
+  if(t===''||t==='-') return null;
+  const n = Number(t);
+  if(!isNaN(n)&&t!=='') return n;
+  return t;
+}
+
+function convert(){
+  const raw = document.getElementById('input').value.trim();
+  if(!raw){ setStatus('in','Enter CSV first',''); return; }
+  const delim = document.getElementById('delimiter').value;
+  const hasHeader = document.getElementById('header-row').checked;
+  const rows = parseCSV(raw, delim);
+  if(rows.length===0){ setStatus('in','✕ No data found','err'); return; }
+  let headers, dataRows;
+  if(hasHeader){ headers=rows[0]; dataRows=rows.slice(1); }
+  else { headers=rows[0].map((_,i)=>'col_'+i); dataRows=rows; }
+  const result = dataRows
+    .filter(r=>r.some(c=>c.trim()!==''))
+    .map(r=>Object.fromEntries(headers.map((h,i)=>[h, autoType(r[i]??'')])));
+  const out = JSON.stringify(result, null, 2);
+  document.getElementById('output').value = out;
+  setStatus('in','✓ Parsed','ok');
+  setStatus('out',`${result.length} records · ${headers.length} fields`,'ok');
+}
+
+function setStatus(id,msg,cls){
+  const el=document.getElementById(id+'-status');
+  el.textContent=msg; el.className='panel-status'+(cls?' '+cls:'');
+}
+function copyOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  navigator.clipboard.writeText(v).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='Copied!';b.classList.add('copy-ok');
+    setTimeout(()=>{b.textContent='Copy';b.classList.remove('copy-ok');},1800);
+  });
+}
+function downloadOut(){
+  const v=document.getElementById('output').value; if(!v)return;
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(v);
+  a.download='data.json';a.click();
+}
+function clearAll(){
+  document.getElementById('input').value='';
+  document.getElementById('output').value='';
+  setStatus('in','Ready','');setStatus('out','','');
+}
+function loadSample(){
+  document.getElementById('input').value='name,age,city,active\nAlice,28,San Francisco,true\nBob,34,New York,false\nCarol,25,Austin,true';
+  convert();
+}
+function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
